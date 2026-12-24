@@ -9,11 +9,64 @@ int main()
   scanf("%d", &opr);
 
   //If user choose option outside the range already program invalids and cancel operation
-  if(opr>=14 || opr<=0){
-    printf("Invalid input! Choose between 1-13\n");
-    return 0;
+  while(opr>=14 || opr<=0){
+    printf("Invalid input! Choose between 1-13\nRe-enter option: ");
+    scanf("%d", &opr);
   }
+  //To show user what has been chosen
+  switch(opr){
+    case 1:
+    printf("\nYou selected: Addition\n\n");
+    break;
 
+    case 2:
+    printf("\nYou selected: Subtraction\n\n");
+    break;
+
+    case 3:
+    printf("\nYou selected: Scalar Multiplication\n\n");
+    break;
+
+    case 4:
+    printf("\nYou selected: Transpose\n\n");
+    break;
+
+    case 5:
+    printf("\nYou selected: Trace\n\n");
+    break;
+
+    case 6:
+    printf("\nYou selected: Matrix Multiplication\n\n");
+    break;
+
+    case 7:
+    printf("\nYou selected: Determinant\n\n");
+    break;
+
+    case 8:
+    printf("\nYou selected: Check Matrix Type\n\n");
+    break;
+
+    case 9:
+    printf("\nYou selected: Power of Matrix\n\n");
+    break;
+
+    case 10:
+    printf("\nYou selected: Cofactor/Adjoint\n\n");
+    break;
+
+    case 11:
+    printf("\nYou selected: Inverse (A^-1)\n\n");
+    break;
+
+    case 12:
+    printf("\nYou selected: Rank/Row Echelon Form\n\n");
+    break;
+
+    case 13:
+    printf("\nYou selected: Solve AX = B\n\n");
+    break;
+  }
   //Asking for INPUT MATRIX-A Dimension from user
   printf("Enter the dimensions of your Matrix:\n Rows: ");
   scanf("%d", &rows1);
@@ -47,6 +100,17 @@ int main()
     printf("\n");
   }
   printf("\n");
+
+  //TRACE do not need 2nd Input---its the sum of diagonal elements of a matrix
+  float traceSum = 0;
+  while(opr == 5){
+    if(rows1!=columns1){
+      printf("A is not a square matrix. Trace couldn't be found!");
+    }else{
+      printf("Trace of Matrix A = %.2f", traceSum);
+    }
+  }
+
 
   return 0;
 }
