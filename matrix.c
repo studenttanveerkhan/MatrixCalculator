@@ -8,11 +8,12 @@ int main()
 
   scanf("%d", &opr);
 
-  //If user choose option outside the range already program invalids and cancel operation
+  //If user choose option outside the range already program invalids
   while(opr>=14 || opr<=0){
     printf("Invalid input! Choose between 1-13\nRe-enter option: ");
     scanf("%d", &opr);
   }
+
   //To show user what has been chosen
   switch(opr){
     case 1:
@@ -82,6 +83,26 @@ int main()
     scanf("%d", &columns1);
   }
 
+  //check if square matrix
+  if(opr == 5 || opr == 7 || opr == 9 || opr == 10  || opr == 11){
+    while(rows1!=columns1){
+
+      printf("A is not a Square Matrix\nEnter dimensions again:\n\tRows: ");
+      scanf("%d", &rows1);
+      while(rows1<=0){
+        printf("Invalid input! Only Natural numbers allowed\nRe-enter Rows: ");
+        scanf("%d", &rows1);
+      }
+
+      printf("\tColumns: ");
+      scanf("%d", &columns1);
+      while(columns1<=0){
+        printf("Invalid input! Only Natural numbers allowed\nRe-enter Columns: ");
+        scanf("%d", &columns1);
+      }
+
+    }
+  }
   //Asking for INPUT MATRIX-A Values one-by-one from user
   float inputMatrix1[rows1][columns1];
   printf("Enter values of each element of Input Matrix-A:\n");
@@ -102,13 +123,17 @@ int main()
   printf("\n");
 
   //TRACE do not need 2nd Input---its the sum of diagonal elements of a matrix
-  float traceSum = 0;
-  while(opr == 5){
-    if(rows1!=columns1){
-      printf("A is not a square matrix. Trace couldn't be found!");
-    }else{
-      printf("Trace of Matrix A = %.2f", traceSum);
-    }
+  if(opr == 5){
+    float traceSum = 0;
+    for(int i=0; i<rows1; i++){
+      for(int j=0; j<columns1; j++){
+        if(i==j){
+          traceSum = traceSum + inputMatrix1[i][j];
+        }
+      }
+    } 
+    printf("Trace of Matrix A = %.2f\n", traceSum);
+    return 0;
   }
 
 
