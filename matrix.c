@@ -182,63 +182,48 @@ int main()
     case 7:
       {
         float det=0;
-        if(rows1 == 1){
-          det = iMat1[0][0];
-        }else if(rows1 == 2){
-          det = ( (iMat1[0][0] * iMat1[1][1]) - (iMat1[0][1] * iMat1[1][0]));
-        }else if(rows1 == 3){
-          det = 
-            iMat1[0][0] * ((iMat1[1][1]*iMat1[2][2]) - (iMat1[1][2]*iMat1[2][1]) )
-          + iMat1[0][1] * ((iMat1[1][2]*iMat1[2][0]) - (iMat1[1][0]*iMat1[2][2]) )
-          + iMat1[0][2] * ((iMat1[1][0]*iMat1[2][1]) - (iMat1[1][1]*iMat1[2][0]) )
-          ;       
-        }else{
-          det = 1;
-          float temp[rows1][columns1];
-          for(int i=0;i<rows1;i++){
-            for(int j=0;j<columns1;j++){
-              temp[i][j] = iMat1[i][j];
-            }
+        det = 1;
+        float temp[rows1][columns1];
+        for(int i=0;i<rows1;i++){
+          for(int j=0;j<columns1;j++){
+            temp[i][j] = iMat1[i][j];
           }
-          for(int i=0;i<rows1;i++){
-            if(temp[i][i] == 0){
-              int swapRow = -1; // (-1) means "not found yet"
-              for(int r = i+1;r<rows1;r++){
-                if(temp[r][i] != 0){
-                  swapRow = r;
-                  break;
-                }
-              }
-              if(swapRow == -1){
-                det = 0;
+        }
+        for(int i=0;i<rows1;i++){
+          if(temp[i][i] == 0){
+            int swapRow = -1; // (-1) means "not found yet"
+            for(int r = i+1;r<rows1;r++){
+              if(temp[r][i] != 0){
+                swapRow = r;
                 break;
-              }else{
-                for(int c=i; c<columns1;c++){
-                  float swapTemp;
-                  swapTemp = temp[i][c];
-                  temp[i][c] = temp[swapRow][c];
-                  temp[swapRow][c] = swapTemp;
-                }
-                det= -det;
               }
             }
-            for(int k=i+1;k<rows1;k++){
-              float factor = temp[k][i]/temp[i][i];
-              for(int j=i; j<columns1;j++){
-                temp[k][j] = temp[k][j] - factor * temp[i][j];
+            if(swapRow == -1){
+              det = 0;
+              break;
+            }else{
+              for(int c=i; c<columns1;c++){
+                float swapTemp;
+                swapTemp = temp[i][c];
+                temp[i][c] = temp[swapRow][c];
+                temp[swapRow][c] = swapTemp;
               }
+              det= -det;
             }
           }
-          for(int i=0;i<rows1;i++){
-            det = det * temp[i][i];
+          for(int k=i+1;k<rows1;k++){
+            float factor = temp[k][i]/temp[i][i];
+            for(int j=i; j<columns1;j++){
+              temp[k][j] = temp[k][j] - factor * temp[i][j];
+            }
           }
+        }
+        for(int i=0;i<rows1;i++){
+          det = det * temp[i][i];
         }
         printf("\nDeterminant of Matrix A = %.2f\n", det);
       }
-      break;
-
-
-
+    break;
   }
 
   return 0;
