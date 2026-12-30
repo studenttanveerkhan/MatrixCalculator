@@ -69,17 +69,17 @@ int main()
     break;
   }
   //Asking for INPUT MATRIX-A(iMat1) Dimension from user
-  printf("Enter the dimensions of your Matrix:\n Rows: ");
+  printf("Enter the dimensions of your Matrix:\n\tRows: ");
   scanf("%d", &rows1);
   while(rows1<=0){
-    printf("Invalid input! Only Natural numbers allowed\nRe-enter Rows: ");
+    printf("Invalid input! Only Natural numbers allowed\n\tRe-enter Rows: ");
     scanf("%d", &rows1);
   }
 
-  printf(" Columns: "); 
+  printf("\tColumns: "); 
   scanf("%d", &columns1);
   while(columns1<=0){
-    printf("Invalid input! Only Natural numbers allowed\nRe-enter Columns: ");
+    printf("Invalid input! Only Natural numbers allowed\n\tRe-enter Columns: ");
     scanf("%d", &columns1);
   }
 
@@ -105,7 +105,7 @@ int main()
   }
   //Asking for INPUT MATRIX-A(iMat1) Values one-by-one from user
   float iMat1[rows1][columns1];
-  printf("Enter values of each element of Input Matrix-A:\n");
+  printf("\nEnter values of each element of Input Matrix-A:\n");
   for (int i=0; i<rows1; i++){
     for(int j=0; j<columns1; j++){
       printf("\nA[%d,%d] = ", i+1,j+1);
@@ -178,11 +178,10 @@ int main()
       }
       break;
 
-    //Determinant of matrix 2x2,3x3 first then rest in NxN format
+    //Determinant finder for NxN format
     case 7:
       {
-        float det=0;
-        det = 1;
+        float det=1;
         float temp[rows1][columns1];
         for(int i=0;i<rows1;i++){
           for(int j=0;j<columns1;j++){
@@ -223,8 +222,72 @@ int main()
         }
         printf("\nDeterminant of Matrix A = %.2f\n", det);
       }
-    break;
+      break;
+
+    //Checks matrix types
+    case 8:
+      {
+        float nullSum=0,diffS=0,diffSum=0,nonDigoSum=0,tempMat[rows1][columns1];
+        printf("\nMatrix A is a -\n");
+        for (int i=0;i<rows1;i++){
+          for (int j=0;j<columns1;j++){
+              tempMat[i][j] = iMat1[i][j];
+              if(tempMat[i][j] < 0){
+                tempMat[i][j] = -1 * tempMat[i][j];
+              }
+              nullSum = nullSum + tempMat[i][j];
+          }
+        }
+        if ( nullSum==0){
+          printf("\tNULL Matrix\n");
+        }
+        if (rows1 == 1){
+          printf("\tRow Matrix\n");
+        }
+        if (columns1 == 1){
+          printf("\tColumn Matrix\n");
+        }
+        if (rows1 == columns1){
+          printf("\tSquare Matrix\n");
+
+          for(int i=0;i<rows1;i++){
+            for(int j=0;j<columns1;j++){
+
+              //Diagonal Matrix Check : It's here because it has to be a square matrix
+              if(i!=j){ 
+                float tempD=iMat1[i][j];//to prevent -ve + +ve = 0
+                if(tempD<0){
+                  tempD = (-1) * tempD;
+                }
+                nonDigoSum = nonDigoSum + tempD;  
+              }
+              //Scalar Matrix Check : It's here because it has to be a square matrix
+              if(i==j){
+                float tempS;//to prevent -ve + +ve = 0
+                tempS=iMat1[i][j];
+                diffS = tempS - iMat1[0][0];
+                if(diffS<0){
+                  diffS = diffS * (-1);
+                }
+                diffSum = diffSum + diffS;
+              }
+            } 
+          }
+          if( nonDigoSum == 0){
+            printf("\tDiagonal Matrix\n");
+            if(diffSum == 0){
+              printf("\tScalar Matrix\n");//It will exclude the non-diagonal elements who are non-zero
+            } 
+          }
+          
+        }else{
+          printf("\tRectangular Matrix\n");
+          break;
+        } 
+      }
+      break;
   }
 
+  printf("\n");
   return 0;
 }
