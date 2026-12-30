@@ -1,57 +1,52 @@
-<div align="center">
+# MatrixCalculator
 
-# Tanveer Khan
+A menu-driven matrix calculator written in **C** that runs in the terminal. This is an **ongoing project** designed to support common and advanced matrix operations using dynamic variable-length arrays (VLAs) and clean input validation.
 
-### B.Tech Computer Science & Engineering Student
+> **Status:** Under active development
 
-Building my foundations in programming, problem-solving, and software development.
+## Implemented Operations
 
-[![GitHub](https://img.shields.io/badge/GitHub-studenttanveerkhan-181717?style=flat&logo=github)](https://github.com/studenttanveerkhan)
-[![Language](https://img.shields.io/badge/Currently_learning-C-00599C?style=flat&logo=c)](https://en.wikipedia.org/wiki/C_(programming_language))
+Currently working in `matrix.c`:
 
-</div>
+- **Scalar Multiplication** (`3`) — Multiplies every element of Matrix A by a scalar value.
+- **Transpose** (`4`) — Swaps rows and columns of Matrix A.
+- **Trace** (`5`) — Calculates the sum of the main diagonal elements (square matrices only).
+- **Determinant** (`7`) — Computes the determinant for any $N \times N$ square matrix using Gaussian elimination with row swapping.
+- **Check Matrix Type** (`8`) — Identifies whether Matrix A is a:
+  - Null Matrix
+  - Row Matrix
+  - Column Matrix
+  - Square / Rectangular Matrix
+  - Diagonal Matrix
+  - Scalar Matrix
 
----
+## Planned Operations (In Development)
 
-## About
+The menu currently reserves slots for the following features, which will be implemented next:
 
-- 🎓 B.Tech CSE student
-- 💻 Currently learning **C programming** and core computer science fundamentals
-- 🧠 Interested in algorithms, problem-solving, and building practical software
-- 🔨 Working on small projects to strengthen my programming skills
-- 📈 Focused on learning consistently and improving through hands-on practice
+- Addition (`1`)
+- Subtraction (`2`)
+- Matrix Multiplication (`6`)
+- Power of Matrix (`9`)
+- Cofactor / Adjoint (`10`)
+- Inverse $A^{-1}$ (`11`)
+- Rank / Row Echelon Form (`12`)
+- Solve $AX = B$ (`13`)
 
-## Tech Stack
+## Input Validation
 
-<div align="center">
+- Validates menu selection (`1–13`).
+- Ensures row and column dimensions are positive natural numbers.
+- Enforces square matrix dimensions (`rows == columns`) for operations that require it (`Trace`, `Determinant`, `Power`, `Cofactor/Adjoint`, and `Inverse`).
 
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+## Getting Started
 
-</div>
+### Prerequisites
 
-## Featured Project
+You need a C compiler that supports C99/C11 (for variable-length arrays), such as **GCC**.
 
-### [MatrixCalculator](https://github.com/studenttanveerkhan/MatrixCalculator)
+### Compilation & Execution
 
-A menu-driven matrix calculator written in C.
-
-- Matrix operations and mathematical computation
-- Practice with control flow, functions, and arrays
-- A project I am continuing to improve
-
-## Current Focus
-
-- Strengthening C programming fundamentals
-- Practicing data structures and algorithms as I progress
-- Writing cleaner, more readable code
-- Building and documenting useful projects
-
----
-
-<div align="center">
-
-*Learning by building. Improving one project at a time.*
-
-</div>
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/studenttanveerkhan/MatrixCalculator.git](https://github.com/studenttanveerkhan/MatrixCalculator.git)
