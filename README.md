@@ -1,83 +1,57 @@
-# Matrix Calculator
+<div align="center">
 
-A beginner-friendly, menu-driven matrix calculator written in C.
+# Tanveer Khan
 
-This project is currently under active development. It currently supports scalar multiplication, matrix transpose, trace calculation, and determinant calculation.
+### B.Tech Computer Science & Engineering Student
 
-## Features
+Building my foundations in programming, problem-solving, and software development.
 
-### Implemented
+[![GitHub](https://img.shields.io/badge/GitHub-studenttanveerkhan-181717?style=flat&logo=github)](https://github.com/studenttanveerkhan)
+[![Language](https://img.shields.io/badge/Currently_learning-C-00599C?style=flat&logo=c)](https://en.wikipedia.org/wiki/C_(programming_language))
 
-- Scalar multiplication
-- Matrix transpose
-- Matrix trace
-- Determinant
-- Input validation for menu choices and matrix dimensions
+</div>
 
-### Planned
+---
 
-- Matrix addition
-- Matrix subtraction
-- Matrix multiplication
-- Matrix type checking
-- Matrix power
-- Cofactor and adjoint
-- Matrix inverse
-- Rank and row echelon form
-- Linear system solver for `AX = B`
+## About
 
-## Requirements
+- 🎓 B.Tech CSE student
+- 💻 Currently learning **C programming** and core computer science fundamentals
+- 🧠 Interested in algorithms, problem-solving, and building practical software
+- 🔨 Working on small projects to strengthen my programming skills
+- 📈 Focused on learning consistently and improving through hands-on practice
 
-- A C compiler, such as GCC or Clang
-- A terminal or command prompt
+## Tech Stack
 
-## Compile and Run
+<div align="center">
 
-From the project directory, compile `matrix.c`:
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 
-```bash
-gcc matrix.c -o matrix
-```
+</div>
 
-Run the program:
+## Featured Project
 
-```bash
-./matrix
-```
+### [MatrixCalculator](https://github.com/studenttanveerkhan/MatrixCalculator)
 
-On Windows, you can run the compiled executable with:
+A menu-driven matrix calculator written in C.
 
-```powershell
-matrix.exe
-```
+- Matrix operations and mathematical computation
+- Practice with control flow, functions, and arrays
+- A project I am continuing to improve
 
-## Usage
+## Current Focus
 
-1. Start the program.
-2. Select one of the operations from the menu.
-3. Enter the matrix dimensions and elements.
-4. View the result.
+- Strengthening C programming fundamentals
+- Practicing data structures and algorithms as I progress
+- Writing cleaner, more readable code
+- Building and documenting useful projects
 
-For operations that require a square matrix, the program asks for valid dimensions before accepting the matrix values.
+---
 
-## Example
+<div align="center">
 
-```text
-Choose the Matrix operation by Serial Number:
-1       Addition
-2       Subtraction
-3       Scalar Multiplication
-4       Transpose
-5       Trace
-6       Matrix Multiplication
-7       Determinant
-...
-```
+*Learning by building. Improving one project at a time.*
 
-## Project Status
-
-This is an ongoing learning project. More matrix operations will be added progressively as development continues.
-
-## Contributing
-
-Suggestions and improvements are welcome. Feel free to open an issue or submit a pull request.
+</div>
